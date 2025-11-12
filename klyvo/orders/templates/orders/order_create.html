@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Confirmation de Commande - Klyvo{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">Informations de Livraison</h1>
+  <div class="row">
+    <div class="col-lg-8">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="row g-3">
+          <div class="col-md-6">
+            {{ form.first_name.label_tag }} {{ form.first_name }}
+          </div>
+          <div class="col-md-6">
+            {{ form.last_name.label_tag }} {{ form.last_name }}
+          </div>
+          <div class="col-md-6">
+            {{ form.email.label_tag }} {{ form.email }}
+          </div>
+          <div class="col-md-6">
+            {{ form.phone.label_tag }} {{ form.phone }}
+          </div>
+          <div class="col-12">
+            {{ form.address.label_tag }} {{ form.address }}
+          </div>
+          <div class="col-md-6">
+            {{ form.city.label_tag }} {{ form.city }}
+          </div>
+          <div class="col-md-6">
+            {{ form.postal_code.label_tag }} {{ form.postal_code }}
+          </div>
+          <div class="col-12">
+            {{ form.notes.label_tag }} {{ form.notes }}
+          </div>
+        </div>
+        <div class="mt-4 d-flex justify-content-between align-items-center">
+          <div>
+            <p>Sous-total : <strong>{{ cart.total_price }} DH</strong></p>
+            <p>Frais de livraison : <strong>{{ delivery_costs }}</strong> DH</p>
+            <p>Total : <strong>{{ cart.total_price|add:delivery_costs }} DH</strong></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Confirmer la Commande</button>
+        </div>
+      </form>
+    </div>
+    <div class="col-lg-4">
+      <div class="card bg-light p-3">
+        <h5>Résumé de la Commande</h5>
+        <ul class="list-unstyled">
+          {% for item in cart.items.all %}
+          <li class="d-flex justify-content-between">
+            <span>{{ item.quantity }} × {{ item.product.name }}</span>
+            <span>{{ item.get_total_price }} DH</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

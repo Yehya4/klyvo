@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - Klyvo{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <h1 class="display-5 fw-bold">Contactez-Nous</h1>
+            <p class="lead text-muted">Nous sommes là pour vous aider</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Formulaire de contact -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">Envoyez-nous un message</h4>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nom complet *</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Sujet</label>
+                            <input type="text" class="form-control" name="subject">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message *</label>
+                            <textarea class="form-control" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-2"></i>Envoyer le Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Informations de contact -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">Nos Coordonnées</h4>
+                    
+                    <div class="contact-info">
+                        <div class="mb-4">
+                            <h6><i class="fas fa-map-marker-alt me-2 text-primary"></i>Adresse</h6>
+                            <p class="text-muted">Casablanca, Maroc</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6><i class="fas fa-phone me-2 text-primary"></i>Téléphone</h6>
+                            <p class="text-muted">+212 675516682</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6><i class="fas fa-clock me-2 text-primary"></i>Horaires</h6>
+                            <p class="text-muted">
+                              24h/24h<br>
+                              7j/7j<br>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <h6>Suivez-nous</h6>
+                        <a href="#" class="btn btn-outline-primary btn-sm me-2">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-primary btn-sm me-2">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-primary btn-sm">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,1137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}the trendy shop - Boutique en Ligne Premium au Maroc{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Palette Jaune & Noir Premium de la page produits */
+:root {
+    /* Jaunes Premium */
+    --yellow-primary: #FFD700;
+    --yellow-bright: #FFED4A;
+    --yellow-light: #FFF59D;
+    --yellow-dark: #FFC107;
+    --yellow-deep: #FF8F00;
+    --yellow-metallic: #FFAB00;
+    
+    /* Noirs pour Hero uniquement */
+    --black-primary: #000000;
+    --black-soft: #1A1A1A;
+    --black-medium: #2D2D2D;
+    --black-light: #404040;
+    --black-gray: #595959;
+    
+    /* Blancs et Neutres pour le reste */
+    --white: #FFFFFF;
+    --white-soft: #FAFAFA;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+    
+    /* Dégradés Premium */
+    --gradient-yellow: linear-gradient(135deg, #FFD700 0%, #FFED4A 50%, #FFF59D 100%);
+    --gradient-black: linear-gradient(135deg, #000000 0%, #1A1A1A 50%, #2D2D2D 100%);
+    --gradient-gold-black: linear-gradient(135deg, #FFD700 0%, #000000 100%);
+    --gradient-white: linear-gradient(135deg, #FFFFFF 0%, #FAFAFA 100%);
+    
+    /* Système Design */
+    --max-width: 1600px;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+    
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --radius-2xl: 2rem;
+    --radius-3xl: 3rem;
+    --radius-full: 9999px;
+    
+    /* Ombres Premium */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.2);
+    --shadow-gold: 0 12px 30px rgba(255, 215, 0, 0.25);
+    --shadow-yellow: 0 8px 20px rgba(255, 215, 0, 0.15);
+    
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--white);
+    color: var(--gray-900);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Hero Section Premium - FOND NOIR */
+.hero-premium {
+    background: var(--gradient-black);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="professional-grid" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="none" stroke="rgba(255,215,0,0.05)" stroke-width="1"/><circle cx="20" cy="20" r="2" fill="rgba(255,215,0,0.08)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23professional-grid)"/></svg>');
+    opacity: 0.4;
+    animation: professionalGrid 30s linear infinite;
+}
+
+@keyframes professionalGrid {
+    0% { transform: translateX(0) translateY(0); }
+    100% { transform: translateX(40px) translateY(40px); }
+}
+
+.hero-premium::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--gradient-yellow);
+    box-shadow: var(--shadow-gold);
+}
+
+.hero-content {
+    z-index: 2;
+    position: relative;
+    color: var(--white);
+}
+
+.hero-premium-badge {
+    background: var(--gradient-yellow);
+    color: var(--black-primary);
+    padding: var(--space-3) var(--space-8);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: var(--space-6);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-gold);
+    border: 3px solid var(--yellow-dark);
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    margin-bottom: var(--space-6);
+    text-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+    line-height: 1.1;
+    color: var(--white);
+}
+
+.hero-title .yellow-text {
+    background: var(--gradient-yellow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    opacity: 0.9;
+    margin-bottom: var(--space-8);
+    font-weight: 500;
+    color: var(--white);
+}
+
+.btn-premium {
+    background: var(--gradient-yellow);
+    border: none;
+    color: var(--black-primary);
+    font-weight: 800;
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-full);
+    font-size: 1.125rem;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-gold);
+    border: 3px solid var(--yellow-dark);
+}
+
+.btn-premium:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: var(--shadow-xl), var(--shadow-gold);
+    color: var(--black-primary);
+    background: var(--yellow-bright);
+}
+
+.btn-outline-light {
+    border: 3px solid var(--white);
+    color: var(--white);
+    background: transparent;
+    font-weight: 700;
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.btn-outline-light:hover {
+    background: var(--white);
+    color: var(--black-primary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Stats Section - FOND NOIR */
+.stats-section {
+    background: var(--black-primary);
+    color: var(--white);
+    padding: var(--space-16) 0;
+    border-top: 4px solid var(--yellow-primary);
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--yellow-primary);
+    display: block;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.stat-label {
+    font-size: 1.125rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: var(--space-2);
+}
+
+/* Categories Section - FOND BLANC */
+.categories-section {
+    background: var(--white);
+    padding: var(--space-24) 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-16);
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    color: var(--gray-900);
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-subtitle {
+    font-size: 1.25rem;
+    color: var(--gray-600);
+    font-weight: 500;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.category-item {
+    position: relative;
+    border-radius: var(--radius-3xl);
+    overflow: hidden;
+    height: 400px;
+    background: var(--gray-100);
+    transition: var(--transition);
+    border: 3px solid var(--yellow-primary);
+    box-shadow: var(--shadow-gold);
+}
+
+.category-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.category-item:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: var(--shadow-xl), var(--shadow-gold);
+    border-color: var(--yellow-bright);
+}
+
+.category-item:hover img {
+    transform: scale(1.1);
+}
+
+.category-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--gradient-black);
+    color: var(--white);
+    padding: var(--space-8);
+    transform: translateY(20px);
+    transition: var(--transition);
+}
+
+.category-item:hover .category-overlay {
+    transform: translateY(0);
+}
+
+.category-overlay h4 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-3);
+}
+
+.category-overlay p {
+    margin-bottom: var(--space-5);
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.btn-sm {
+    padding: var(--space-2) var(--space-5);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+/* Featured Products Section - FOND BLANC */
+.featured-section {
+    background: var(--gray-50);
+    padding: var(--space-24) 0;
+}
+
+.card-premium {
+    border: none;
+    border-radius: var(--radius-3xl);
+    background: var(--white);
+    transition: var(--transition);
+    overflow: hidden;
+    height: 100%;
+    border: 3px solid var(--yellow-primary);
+    box-shadow: var(--shadow-yellow);
+    position: relative;
+}
+
+.card-premium:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: var(--shadow-xl), var(--shadow-gold);
+    border-color: var(--yellow-bright);
+}
+
+.card-premium .card-img-top {
+    height: 320px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.card-premium:hover .card-img-top {
+    transform: scale(1.1);
+}
+
+.card-premium .card-body {
+    padding: var(--space-8);
+}
+
+.card-premium .card-title {
+    font-weight: 800;
+    color: var(--gray-900);
+    margin-bottom: var(--space-4);
+    font-size: 1.375rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price-tag {
+    background: var(--gradient-yellow);
+    color: var(--gray-900);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-full);
+    font-weight: 900;
+    font-size: 1.125rem;
+    display: inline-block;
+    border: 2px solid var(--yellow-dark);
+    box-shadow: var(--shadow-yellow);
+}
+
+.product-badge {
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-5);
+    background: var(--gradient-yellow);
+    color: var(--gray-900);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-2xl);
+    font-size: 0.875rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    z-index: 3;
+    border: 2px solid var(--yellow-dark);
+    letter-spacing: 1px;
+}
+
+.quick-actions {
+    position: absolute;
+    top: var(--space-5);
+    left: var(--space-5);
+    opacity: 0;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    z-index: 3;
+}
+
+.card-premium:hover .quick-actions {
+    opacity: 1;
+}
+
+.quick-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid var(--yellow-primary);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--gray-900);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    font-weight: 900;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+}
+
+.quick-btn:hover {
+    background: var(--gradient-yellow);
+    transform: scale(1.15) rotate(15deg);
+    box-shadow: var(--shadow-gold);
+    border-color: var(--yellow-dark);
+}
+
+.btn-outline-dark {
+    border: 2px solid var(--gray-900);
+    color: var(--gray-900);
+    background: transparent;
+    font-weight: 700;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-xl);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+}
+
+.btn-outline-dark:hover {
+    background: var(--gray-900);
+    color: var(--yellow-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Features Section - FOND BLANC */
+.features-section {
+    background: var(--white);
+    padding: var(--space-24) 0;
+}
+
+.feature-icon {
+    width: 100px;
+    height: 100px;
+    background: var(--gradient-yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-6);
+    font-size: 2.5rem;
+    color: var(--gray-900);
+    border: 4px solid var(--yellow-dark);
+    box-shadow: var(--shadow-gold);
+    transition: var(--transition);
+}
+
+.feature-icon:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: var(--shadow-xl), var(--shadow-gold);
+}
+
+.features-section h5 {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--gray-900);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-4);
+}
+
+.features-section p {
+    color: var(--gray-600);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Newsletter Section - FOND JAUNE */
+.newsletter-premium {
+    background: var(--gradient-yellow);
+    padding: var(--space-20) 0;
+    border-top: 4px solid var(--yellow-dark);
+    border-bottom: 4px solid var(--yellow-dark);
+}
+
+.newsletter-premium h3 {
+    color: var(--gray-900);
+    font-weight: 900;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: var(--space-4);
+}
+
+.newsletter-premium p {
+    color: var(--gray-900);
+    opacity: 0.8;
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+
+.newsletter-form {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.newsletter-form input {
+    width: 100%;
+    padding: var(--space-5) var(--space-6);
+    border: 3px solid var(--yellow-dark);
+    border-radius: var(--radius-full);
+    font-size: 1.125rem;
+    padding-right: 180px;
+    font-weight: 600;
+    background: var(--white);
+    color: var(--gray-900);
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: var(--gray-900);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.newsletter-form button {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    bottom: 8px;
+    border: none;
+    background: var(--gray-900);
+    color: var(--yellow-primary);
+    padding: 0 var(--space-8);
+    border-radius: var(--radius-full);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.newsletter-form button:hover {
+    background: var(--black-primary);
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+    .hero-premium {
+        min-height: 70vh;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    
+    .category-item {
+        height: 350px;
+    }
+    
+    .card-premium .card-img-top {
+        height: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-premium {
+        min-height: 60vh;
+        text-align: center;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .card-premium .card-body {
+        padding: var(--space-6);
+    }
+    
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+    }
+    
+    .category-item {
+        height: 300px;
+    }
+    
+    .quick-actions {
+        position: static;
+        opacity: 1;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: var(--space-4);
+    }
+}
+
+.btn-outline-light {
+    background: var(--white);
+    border: 3px solid var(--yellow-primary);
+    color: var(--gray-900);
+    font-weight: 800;
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-md);
+    font-size: 1.125rem;
+}
+
+.btn-outline-light:hover {
+    background: var(--yellow-primary);
+    color: var(--gray-900);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: var(--shadow-xl), var(--shadow-gold);
+    border-color: var(--yellow-dark);
+}
+
+.btn-outline-light:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-on-scroll {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Effets spéciaux */
+.shimmer-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section Premium - FOND NOIR -->
+<section class="hero-premium">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <div class="hero-premium-badge">
+                        <i class="fas fa-crown me-2"></i>
+                        Excellence Premium
+                    </div>
+                    
+                    <h1 class="hero-title animate-on-scroll">
+                        Découvrez l'Excellence
+                        <span class="yellow-text">the trendy shop</span>
+                    </h1>
+                    
+                    <p class="hero-subtitle animate-on-scroll">
+                        Des collections premium sélectionnées avec soin pour une expérience shopping unique au Maroc
+                    </p>
+                    
+                    <div class="hero-actions animate-on-scroll">
+    <a href="{% url 'store:product_list' %}" class="btn-premium me-4">
+        <i class="fas fa-gem me-2"></i>
+        Explorer les Collections
+    </a>
+    <a href="{% url 'store:contact' %}" class="btn-outline-light">
+        <i class="fas fa-envelope me-2"></i>
+        Nous Contacter
+    </a>
+</div>
+
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image animate-on-scroll">
+                         alt="Klyvo Premium Collection" 
+                         class="img-fluid rounded-4 shimmer-effect"
+                         style="box-shadow: var(--shadow-xl), var(--shadow-gold); border: 4px solid var(--yellow-primary);">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section - FOND NOIR -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4">
+                <span class="stat-number" data-target="50">0</span>
+                <div class="stat-label">Collections</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <span class="stat-number" data-target="5000">0</span>
+                <div class="stat-label">Clients Satisfaits</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <span class="stat-number" data-target="50">0</span>
+                <div class="stat-label">Villes Desservies</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <span class="stat-number" data-target="24">0</span>
+                <div class="stat-label">Heures Support</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section - FOND BLANC -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Nos Collections</h2>
+            <p class="section-subtitle">Explorez nos catégories soigneusement sélectionnées avec passion et expertise</p>
+        </div>
+        
+        <div class="row g-5">
+            {% for category in categories %}
+            <div class="col-lg-4 col-md-6">
+                <div class="category-item shimmer-effect">
+                    {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                    {% endif %}
+                    <div class="category-overlay">
+                        <h4 class="mb-3">{{ category.name }}</h4>
+                        <p class="mb-4">{{ category.description|truncatewords:12 }}</p>
+                        <a href="{{ category.get_absolute_url }}" class="btn-premium btn-sm">
+                            <i class="fas fa-arrow-right me-2"></i>
+                            Découvrir
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section - FOND BLANC -->
+<section class="featured-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Collections Vedettes</h2>
+            <p class="section-subtitle">Nos best-sellers sélectionnés spécialement pour vous</p>
+        </div>
+        
+        <div class="row g-5 product-grid">
+            {% for product in featured_products %}
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="card-premium shimmer-effect">
+                    {% if product.is_featured %}
+                        <div class="product-badge">Premium</div>
+                    {% endif %}
+                    
+                    <div class="quick-actions">
+                        <button class="quick-btn" title="Aperçu rapide">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="quick-btn" title="Ajouter aux favoris">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    {% if product.main_image %}
+                        <img src="{{ product.main_image.image.url }}" 
+                             class="card-img-top" 
+                             alt="{{ product.name }}">
+                    {% endif %}
+                    
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted">{{ product.description|truncatewords:10 }}</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="price-tag">{{ product.price }} DH</span>
+                            <form method="post" action="{% url 'cart:add_to_cart' product.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-dark btn-sm">
+                                    <i class="fas fa-cart-plus me-1"></i>Ajouter
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-8">
+            <a href="{% url 'store:product_list' %}" class="btn-premium" style="font-size: 1.25rem; padding: var(--space-5) var(--space-12);">
+                <i class="fas fa-gem me-3"></i>
+                Voir Toutes les Collections
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section - FOND BLANC -->
+<section class="features-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Pourquoi Choisir the trendy shop ?</h2>
+            <p class="section-subtitle">Une expérience shopping premium à votre service</p>
+        </div>
+        
+        <div class="row g-8">
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h5 class="fw-bold mb-4">Livraison Express</h5>
+                <p>Livraison rapide dans tout le Maroc. Casablanca 25 DH, autres villes 40 DH.</p>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h5 class="fw-bold mb-4">Qualité Garantie</h5>
+                <p>Collections sélectionnées avec soin et garantie qualité sur tous nos articles.</p>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h5 class="fw-bold mb-4">Support 24/7</h5>
+                <p>Notre équipe est à votre disposition pour vous accompagner à tout moment.</p>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h5 class="fw-bold mb-4">Paiement Sécurisé</h5>
+                <p>Paiement à la livraison en toute sécurité, aucun risque pour vos achats.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section - FOND JAUNE -->
+<section class="newsletter-premium">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h3 class="mb-4">
+                    Restez Connecté avec the trendy shop
+                </h3>
+                <p class="mb-6" style="font-size: 1.125rem;">
+                    Recevez nos dernières offres et nouveautés directement dans votre boîte mail
+                </p>
+                
+                <form class="newsletter-form mb-4">
+                    <input type="email" 
+                           placeholder="Votre adresse email premium" 
+                           required>
+                    <button type="submit">S'abonner</button>
+                </form>
+                
+                <p class="small" style="opacity: 0.7; font-weight: 600;">
+                    Vos données sont protégées. Désabonnement possible à tout moment.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Animation Counter Premium
+function animateCounters() {
+    const counters = document.querySelectorAll('.stat-number');
+    
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const increment = target / 150;
+        let current = 0;
+        
+        const updateCounter = () => {
+            if (current < target) {
+                current += increment;
+                counter.textContent = Math.ceil(current);
+                setTimeout(updateCounter, 15);
+            } else {
+                counter.textContent = target;
+            }
+        };
+        
+        updateCounter();
+    });
+}
+
+// Intersection Observer pour les animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('animate-on-scroll');
+            
+            // Démarrer le compteur si c'est la section stats
+            if (entry.target.classList.contains('stats-section')) {
+                setTimeout(animateCounters, 500);
+            }
+        }
+    });
+}, observerOptions);
+
+// Observer tous les éléments à animer
+document.addEventListener('DOMContentLoaded', () => {
+    const elementsToAnimate = document.querySelectorAll('.hero-content > *, .stats-section, .section-header, .category-item, .card-premium, .feature-icon');
+    elementsToAnimate.forEach((el, index) => {
+        el.style.animationDelay = `${index * 100}ms`;
+        observer.observe(el);
+    });
+    
+    // Smooth scroll pour les liens ancres
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+});
+
+// Newsletter form handling
+document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = this.querySelector('input[type="email"]').value;
+    const button = this.querySelector('button');
+    const originalText = button.textContent;
+    
+    if (email) {
+        button.textContent = 'Inscription...';
+        button.disabled = true;
+        
+        setTimeout(() => {
+            button.textContent = 'Inscrit ✓';
+            button.style.background = 'var(--yellow-primary)';
+            button.style.color = 'var(--gray-900)';
+            
+            showPremiumNotification('Merci ! Vous êtes maintenant abonné à notre newsletter premium.', 'success');
+            this.querySelector('input[type="email"]').value = '';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.disabled = false;
+                button.style.background = '';
+                button.style.color = '';
+            }, 3000);
+        }, 1500);
+    }
+});
+
+// Quick actions handling
+document.querySelectorAll('.quick-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const icon = this.querySelector('i');
+        
+        // Animation premium
+        this.style.transform = 'scale(0.8) rotate(20deg)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1.2)';
+            setTimeout(() => this.style.transform = 'scale(1)', 200);
+        }, 200);
+        
+        if (icon.classList.contains('fa-heart')) {
+            // Toggle favorite
+            icon.classList.toggle('fas');
+            icon.classList.toggle('far');
+            
+            if (icon.classList.contains('fas')) {
+                this.style.background = 'var(--gradient-yellow)';
+                this.style.color = 'var(--gray-900)';
+                showPremiumNotification('Ajouté aux favoris', 'success');
+            } else {
+                this.style.background = '';
+                this.style.color = '';
+                showPremiumNotification('Retiré des favoris', 'info');
+            }
+        } else if (icon.classList.contains('fa-eye')) {
+            showPremiumNotification('Aperçu rapide', 'info');
+        }
+    });
+});
+
+// Système de notifications premium
+function showPremiumNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: var(--white);
+        border: 3px solid var(--yellow-primary);
+        border-radius: var(--radius-3xl);
+        padding: var(--space-5) var(--space-8);
+        box-shadow: var(--shadow-xl), var(--shadow-gold);
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--gray-900);
+        animation: premiumSlideIn 0.6s ease;
+        min-width: 380px;
+        display: flex;
+        align-items: center;
+        gap: var(--space-5);
+        backdrop-filter: blur(20px);
+    `;
+    
+    const colors = {
+        success: 'var(--yellow-primary)',
+        info: 'var(--yellow-primary)',
+        warning: 'var(--yellow-deep)',
+        error: '#FF4444'
+    };
+    
+    notification.innerHTML = `
+        <div style="width: 6px; height: 100%; background: ${colors[type] || colors.info}; border-radius: 3px; position: absolute; left: 0; top: 0;"></div>
+        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" style="color: ${colors[type] || colors.info}; font-size: 1.5rem;"></i>
+        <span style="flex: 1; text-transform: uppercase; letter-spacing: 1px;">${message}</span>
+        <button onclick="this.parentElement.remove()" style="background: var(--yellow-primary); border: none; color: var(--gray-900); cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; transition: var(--transition); font-size: 1.125rem;" onmouseover="this.style.background='var(--gray-900)'; this.style.color='var(--yellow-primary)'" onmouseout="this.style.background='var(--yellow-primary)'; this.style.color='var(--gray-900)'">×</button>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        if (notification.parentElement) {
+            notification.style.animation = 'premiumSlideOut 0.6s ease';
+            setTimeout(() => notification.remove(), 600);
+        }
+    }, 5000);
+}
+
+// CSS Animations premium
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes premiumSlideIn {
+        from { transform: translateX(100%) scale(0.8) rotate(5deg); opacity: 0; }
+        to { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes premiumSlideOut {
+        from { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+        to { transform: translateX(100%) scale(0.8) rotate(-5deg); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+</script>
+{% endblock %}

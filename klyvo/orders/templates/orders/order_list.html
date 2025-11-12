@@ -1,0 +1,369 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mes Commandes - Klyvo{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Styles spécifiques pour les commandes */
+.order-card {
+    border: 3px solid var(--primary-color);
+    border-radius: var(--radius-xl);
+    background: var(--white);
+    transition: var(--transition);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-primary);
+}
+
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl), var(--shadow-primary);
+    border-color: var(--primary-light);
+}
+
+.order-header {
+    background: var(--gradient-primary);
+    color: var(--secondary-color);
+    padding: 1.5rem;
+    font-weight: 800;
+}
+
+.order-status {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.875rem;
+}
+
+.status-pending {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 2px solid #F59E0B;
+}
+
+.status-confirmed {
+    background: #DBEAFE;
+    color: #1E40AF;
+    border: 2px solid #3B82F6;
+}
+
+.status-processing {
+    background: #E0E7FF;
+    color: #5B21B6;
+    border: 2px solid #8B5CF6;
+}
+
+.status-shipped {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 2px solid #10B981;
+}
+
+.status-delivered {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 2px solid #10B981;
+}
+
+.status-cancelled {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 2px solid #EF4444;
+}
+
+.order-total {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    text-shadow: 0 2px 4px rgba(255, 215, 0, 0.3);
+}
+
+.order-item {
+    border-bottom: 1px solid var(--gray-200);
+    padding: 1rem 1.5rem;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.empty-orders {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--gray-50);
+    border-radius: var(--radius-xl);
+    border: 3px dashed var(--gray-300);
+}
+
+.empty-orders i {
+    font-size: 4rem;
+    color: var(--gray-400);
+    margin-bottom: 1.5rem;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <!-- En-tête de page -->
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h1 class="text-primary-klyvo mb-2">
+                        <i class="fas fa-shopping-bag me-3"></i>
+                        Mes Commandes
+                    </h1>
+                    <p class="text-muted mb-0">Suivez vos commandes et consultez votre historique d'achats</p>
+                </div>
+                <a href="{% url 'store:product_list' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>
+                    Nouvelle Commande
+                </a>
+            </div>
+
+            {% if orders %}
+                <!-- Liste des commandes -->
+                {% for order in orders %}
+                <div class="order-card">
+                    <!-- En-tête de commande -->
+                    <div class="order-header">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h4 class="mb-1">
+                                    <i class="fas fa-receipt me-2"></i>
+                                    Commande #{{ order.id }}
+                                </h4>
+                                <small class="opacity-75">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    {{ order.created|date:"d/m/Y à H:i" }}
+                                </small>
+                            </div>
+                            <div class="col-md-3 text-md-center mt-3 mt-md-0">
+                                <span class="order-status status-{{ order.status }}">
+                                    {% if order.status == 'pending' %}
+                                        <i class="fas fa-clock me-1"></i>En attente
+                                    {% elif order.status == 'confirmed' %}
+                                        <i class="fas fa-check me-1"></i>Confirmée
+                                    {% elif order.status == 'processing' %}
+                                        <i class="fas fa-cog me-1"></i>En préparation
+                                    {% elif order.status == 'shipped' %}
+                                        <i class="fas fa-truck me-1"></i>Expédiée
+                                    {% elif order.status == 'delivered' %}
+                                        <i class="fas fa-check-circle me-1"></i>Livrée
+                                    {% elif order.status == 'cancelled' %}
+                                        <i class="fas fa-times me-1"></i>Annulée
+                                    {% endif %}
+                                </span>
+                            </div>
+                            <div class="col-md-3 text-md-end mt-3 mt-md-0">
+                                <div class="order-total">{{ order.total_price }} DH</div>
+                                <small class="opacity-75">Total</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Corps de commande -->
+                    <div class="order-body">
+                        <!-- Informations de livraison -->
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary-klyvo mb-2">
+                                        <i class="fas fa-user me-2"></i>
+                                        Informations Client
+                                    </h6>
+                                    <p class="mb-1"><strong>{{ order.full_name }}</strong></p>
+                                    <p class="mb-1 text-muted">{{ order.email }}</p>
+                                    <p class="mb-0 text-muted">{{ order.phone }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-primary-klyvo mb-2">
+                                        <i class="fas fa-map-marker-alt me-2"></i>
+                                        Adresse de Livraison
+                                    </h6>
+                                    <p class="mb-1">{{ order.address }}</p>
+                                    <p class="mb-0 text-muted">{{ order.city }}{% if order.postal_code %}, {{ order.postal_code }}{% endif %}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Articles commandés -->
+                        {% if order.items.all %}
+                        <div class="order-item">
+                            <h6 class="text-primary-klyvo mb-3">
+                                <i class="fas fa-box me-2"></i>
+                                Articles Commandés ({{ order.items.count }})
+                            </h6>
+                            <div class="row">
+                                {% for item in order.items.all %}
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        {% if item.product.images.first %}
+                                            <img src="{{ item.product.images.first.image.url }}" 
+                                                 alt="{{ item.product.name }}" 
+                                                 class="me-3" 
+                                                 style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 2px solid var(--primary-color);">
+                                        {% else %}
+                                            <div class="me-3 d-flex align-items-center justify-content-center" 
+                                                 style="width: 60px; height: 60px; background: var(--gray-200); border-radius: 8px; border: 2px solid var(--primary-color);">
+                                                <i class="fas fa-image text-muted"></i>
+                                            </div>
+                                        {% endif %}
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">{{ item.product.name }}</h6>
+                                            <small class="text-muted">
+                                                {{ item.quantity }}x {{ item.price }} DH = 
+                                                <strong class="text-primary-klyvo">{{ item.get_cost }} DH</strong>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Notes -->
+                        {% if order.notes %}
+                        <div class="order-item">
+                            <h6 class="text-primary-klyvo mb-2">
+                                <i class="fas fa-sticky-note me-2"></i>
+                                Notes
+                            </h6>
+                            <p class="mb-0 text-muted">{{ order.notes }}</p>
+                        </div>
+                        {% endif %}
+
+                        <!-- Actions -->
+                        <div class="order-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>
+                                        Dernière mise à jour : {{ order.updated|date:"d/m/Y à H:i" }}
+                                    </small>
+                                </div>
+                                <div>
+                                    <a href="{% url 'orders:order_detail' order.id %}" class="btn btn-outline-primary btn-sm me-2">
+                                        <i class="fas fa-eye me-1"></i>
+                                        Détails
+                                    </a>
+                                    {% if order.status in 'pending,confirmed' %}
+                                        <button class="btn btn-outline-danger btn-sm" onclick="confirmCancelOrder({{ order.id }})">
+                                            <i class="fas fa-times me-1"></i>
+                                            Annuler
+                                        </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <!-- Pagination -->
+                {% comment %}
+                {% if is_paginated %}
+                <nav aria-label="Navigation des commandes" class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                                    <i class="fas fa-chevron-left me-1"></i>Précédent
+                                </a>
+                            </li>
+                        {% endif %}
+                        
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ num }}</span>
+                                </li>
+                            {% else %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                                    Suivant<i class="fas fa-chevron-right ms-1"></i>
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+                {% endcomment %}
+
+            {% else %}
+                <!-- État vide -->
+                <div class="empty-orders">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h3 class="text-muted mb-3">Aucune commande trouvée</h3>
+                    <p class="text-muted mb-4">
+                        Vous n'avez pas encore passé de commande. 
+                        Découvrez nos collections premium et commencez votre shopping !
+                    </p>
+                    <a href="{% url 'store:product_list' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-gem me-2"></i>
+                        Découvrir nos Collections
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function confirmCancelOrder(orderId) {
+    if (confirm('Êtes-vous sûr de vouloir annuler cette commande ?')) {
+        // Ici vous pouvez ajouter une requête AJAX pour annuler la commande
+        // Pour l'instant, on simule juste
+        alert('Fonctionnalité d\'annulation à implémenter');
+        
+        // Exemple d'implémentation AJAX :
+        /*
+        fetch(`/commandes/annuler/${orderId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Erreur lors de l\'annulation');
+            }
+        });
+        */
+    }
+}
+
+// Animation d'apparition des cartes
+document.addEventListener('DOMContentLoaded', function() {
+    const orderCards = document.querySelectorAll('.order-card');
+    orderCards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.5s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+</script>
+{% endblock %}

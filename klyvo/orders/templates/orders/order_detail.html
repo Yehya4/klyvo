@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Détails de la Commande #{{ order.id }} - Klyvo{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">Commande #{{ order.id }}</h1>
+  <div class="row">
+    <div class="col-lg-6">
+      <h5>Informations Client</h5>
+      <p>{{ order.first_name }} {{ order.last_name }}</p>
+      <p>{{ order.email }}</p>
+      <p>{{ order.phone }}</p>
+      <p>{{ order.address }}, {{ order.city }} - {{ order.postal_code }}</p>
+    </div>
+    <div class="col-lg-6">
+      <h5>Détails de Livraison</h5>
+      <p>Zone : {{ order.get_delivery_zone_display }}</p>
+      <p>Frais : {{ order.delivery_cost }} DH</p>
+      <p>Statut : {{ order.get_status_display }}</p>
+      <p>Passée le : {{ order.created_at|date:"d/m/Y H:i" }}</p>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <h5>Articles Commandés</h5>
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Prix Unitaire</th>
+            <th>Quantité</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in order.items.all %}
+          <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.price }} DH</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.get_cost }} DH</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-end mt-4">
+    <div class="text-end">
+      <p>Sous-total : <strong>{{ order.subtotal }} DH</strong></p>
+      <p>Frais de livraison : <strong>{{ order.delivery_cost }} DH</strong></p>
+      <p>Total : <strong>{{ order.total_amount }} DH</strong></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
