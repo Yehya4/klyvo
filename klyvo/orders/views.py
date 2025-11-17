@@ -27,10 +27,10 @@ def order_list(request):
     return render(request, 'orders/order_list.html', context)
 
 def order_detail(request, order_id):
-    """Détail d'une commande"""
+   
     order = get_object_or_404(Order, id=order_id)
     
-    # Vérifier que l'utilisateur peut voir cette commande
+  
     if request.user.is_authenticated and order.user != request.user:
         messages.error(request, 'Vous ne pouvez pas accéder à cette commande.')
         return redirect('orders:order_list')
